@@ -1,0 +1,25 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "nerflab"
+version = "0.1.0"
+description = "Neural radiance fields from scratch: NeRF with positional encoding and hierarchical sampling, its ablations and an Instant-NGP-style multiresolution hash grid, trained on views of an analytic scene and scored against an exact ray tracer (PSNR, SSIM, depth error)."
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.10"
+dependencies = ["numpy>=1.24", "torch>=2.1", "matplotlib>=3.7"]
+
+[project.optional-dependencies]
+dev = ["pytest>=7"]
+
+[project.scripts]
+nerflab = "nerflab.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
