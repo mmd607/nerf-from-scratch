@@ -1,4 +1,15 @@
+<p align="center"><img src="docs/banner.svg" width="100%" alt="NeRF from Scratch: A 3D scene learned from photos, scored against an exact ray tracer"></p>
+
 # nerflab: neural radiance fields from scratch, scored against an exact ray tracer
+
+[![tests](https://github.com/mmd607/nerf-from-scratch/actions/workflows/tests.yml/badge.svg)](https://github.com/mmd607/nerf-from-scratch/actions/workflows/tests.yml)
+![Python](https://img.shields.io/badge/Python-3.10%2B-3776AB?logo=python&logoColor=white)
+![PyTorch](https://img.shields.io/badge/PyTorch-EE4C2C?logo=pytorch&logoColor=white)
+![Licence](https://img.shields.io/badge/licence-MIT-2f7a54)
+
+[Four radiance fields](#1-four-radiance-fields-on-100-views) · [How many views](#2-how-many-views-are-needed) · [A bug worth knowing about](#a-bug-worth-knowing-about-dead-density) · [Caveats](#caveats) · [Run it](#run-it)
+
+> **In short:** with 100 training views a hash grid reaches 24.93 dB on unseen views and a plain NeRF 21.18 dB. With 10 views the order flips: 9.97 dB against 17.84 dB. The model with the best images also has the worst depth.
 
 A neural radiance field (NeRF, Mildenhall et al. 2020) learns a 3-D scene from photographs taken at known camera poses. A network maps a point and a viewing direction to a density and a colour. Volume rendering integrates them along each camera ray, and the network is trained so that the rendered pixels match the photographs. New views are then rendered from cameras that were never photographed.
 
