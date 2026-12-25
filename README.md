@@ -2,6 +2,13 @@
 
 # nerflab: neural radiance fields from scratch, scored against an exact ray tracer
 
+[![tests](https://github.com/mmd607/nerf-from-scratch/actions/workflows/tests.yml/badge.svg)](https://github.com/mmd607/nerf-from-scratch/actions/workflows/tests.yml)
+![Python](https://img.shields.io/badge/Python-3.10%2B-3776AB?logo=python&logoColor=white)
+![PyTorch](https://img.shields.io/badge/PyTorch-EE4C2C?logo=pytorch&logoColor=white)
+![Licence](https://img.shields.io/badge/licence-MIT-2f7a54)
+
+[Four radiance fields](#1-four-radiance-fields-on-100-views) · [How many views](#2-how-many-views-are-needed) · [A bug worth knowing about](#a-bug-worth-knowing-about-dead-density) · [Caveats](#caveats) · [Run it](#run-it)
+
 A neural radiance field (NeRF, Mildenhall et al. 2020) learns a 3-D scene from photographs taken at known camera poses. A network maps a point and a viewing direction to a density and a colour. Volume rendering integrates them along each camera ray, and the network is trained so that the rendered pixels match the photographs. New views are then rendered from cameras that were never photographed.
 
 Benchmarks on real captures have one problem: the true scene is unknown. Only the held-out photos can be compared. This repository renders its own scene with an analytic ray tracer, so every unseen view, and its exact depth map, is known.
