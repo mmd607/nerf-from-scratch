@@ -1,3 +1,5 @@
+<p align="center"><img src="docs/banner.svg" width="100%" alt="NeRF from Scratch: A 3D scene learned from photos, scored against an exact ray tracer"></p>
+
 # nerflab: neural radiance fields from scratch, scored against an exact ray tracer
 
 A neural radiance field (NeRF, Mildenhall et al. 2020) learns a 3-D scene from photographs taken at known camera poses. A network maps a point and a viewing direction to a density and a colour. Volume rendering integrates them along each camera ray, and the network is trained so that the rendered pixels match the photographs. New views are then rendered from cameras that were never photographed.
