@@ -9,6 +9,8 @@
 
 [Four radiance fields](#1-four-radiance-fields-on-100-views) · [How many views](#2-how-many-views-are-needed) · [A bug worth knowing about](#a-bug-worth-knowing-about-dead-density) · [Caveats](#caveats) · [Run it](#run-it)
 
+> **In short:** with 100 training views a hash grid reaches 24.93 dB on unseen views and a plain NeRF 21.18 dB. With 10 views the order flips: 9.97 dB against 17.84 dB. The model with the best images also has the worst depth.
+
 A neural radiance field (NeRF, Mildenhall et al. 2020) learns a 3-D scene from photographs taken at known camera poses. A network maps a point and a viewing direction to a density and a colour. Volume rendering integrates them along each camera ray, and the network is trained so that the rendered pixels match the photographs. New views are then rendered from cameras that were never photographed.
 
 Benchmarks on real captures have one problem: the true scene is unknown. Only the held-out photos can be compared. This repository renders its own scene with an analytic ray tracer, so every unseen view, and its exact depth map, is known.
